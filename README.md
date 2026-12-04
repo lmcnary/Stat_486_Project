@@ -8,7 +8,8 @@
 **Question:** Can we predict mileage for gas and hybrid cars?
 
 ## Findings
-for gas powered cars our model has a 
+for gas powered cars our model has a training R^2 score of 0.94 and a test of 0.927. The MAE is 0.895 and max depth is 50. For the hybrid vehicles the model has a training R^2 score of 0.885 and a test of 0.905. The MAE is 2.436 and max depth is 10.
+
 ## Repository Mapping
 - `data/collect_gas.py` downloads gasoline price data from the EIA.
 - `data/collect_kwh.py` downloads electricity price data from the EIA.
@@ -17,7 +18,7 @@ for gas powered cars our model has a
 - `data/source/` contains source data used by the pipeline.
 - `data/clean/` contains cleaned datasets.
 - `data/car_pricing_final.csv` is the final dataset used for the mileage analysis.
-- `ml-efficiency.py` contains the decision-tree analysis for gas and hybrid vehicles.
+- `src/ml-efficiency.py` contains the decision-tree analysis for gas and hybrid vehicles.
 - `one-clean-observation.ipynb` checks the structure and quality of the cleaned data.
 - `report.md` contains the written project report.
 - `checkpoints/` contains project checkpoint notes.
@@ -57,13 +58,13 @@ uv sync
 To rebuild the analysis dataset run this code below:
 
 ```bash
-python src/pipeline.py
+uv run python src/pipeline.py
 ```
 This reads the sourcedata csv files and cleans up the data, creating final clean dataset for analysis. 
 
 To run the ML analysis
 ```bash
-python src/ml-efficiency.py
+uv run python src/ml-efficiency.py
 ```
 this script train ans evaluates gas and hybrid models and prints the model with tha best settings and accuracy
 
