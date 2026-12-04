@@ -1,14 +1,12 @@
-# Project Report: [Project title]
+# Project Report: Predicting Mileage
 
-**Team:** [Names]  
-**Route:** [A: develop something new / B: Kaggle / C: build a dataset]  
-**Repository:** [Link to your repository README]
-
-Replace the prompts with your team's account of the project. Use paragraphs, figures, tables, and links where they help. You may rename or combine sections. The report should be long enough to fully describe your work; there is no page or word limit.
+**Team:** Lindsay McNary, Jane Gustafson 
+**Route:** C: build a dataset  
+**Repository:** [Stat 486 Project README](https://github.com/lmcnary/Stat_486_Project/blob/main/README.md)
 
 ## Why we chose this project
 
-[What question interested your team? Why did it matter to you? What did you hope to learn or accomplish?]
+We wanted ro investigate how vehicle characteristics relate to fuel efficiency and whether those characteristics can be used to predict a vehicle's miles per gallon (MPG). Our original question asked whether electric vehicles could be less expensiveto operate than comparable gas vehicles over time, but we were not able to find enough available data to make a useful comparison. So we revised the projeto to predict mileage for gas and hybrid vehicles using vehicle specifications.
 
 ## What we planned and what we did
 
