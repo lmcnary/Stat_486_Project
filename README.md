@@ -5,17 +5,67 @@
 
 ## Introduction
 
-**Question**
+**Question:** Can we predict mileage for gas and hybrid cars?
 
-## Findings?
-
+## Findings
+for gas powered cars our model has a 
 ## Repository Mapping
-
-## Setup and Run Instructions
+- `data/collect_gas.py` downloads gasoline price data from the EIA.
+- `data/collect_kwh.py` downloads electricity price data from the EIA.
+- `src/clean.py` cleans the vehicle and energy-price source data.
+- `src/pipeline.py` combines the data, creates vehicle features, and writes the final dataset.
+- `data/source/` contains source data used by the pipeline.
+- `data/clean/` contains cleaned datasets.
+- `data/car_pricing_final.csv` is the final dataset used for the mileage analysis.
+- `ml-efficiency.py` contains the decision-tree analysis for gas and hybrid vehicles.
+- `one-clean-observation.ipynb` checks the structure and quality of the cleaned data.
+- `report.md` contains the written project report.
+- `checkpoints/` contains project checkpoint notes.
+- `pyproject.toml` and `uv.lock` define the Python environment and dependencies.
 
 ## Data Access and Sources
+The source CSVs are already in the repository, so you shouldn't need to run the data-cleaning scripts shown on the steps above. If you later need to download new EIA price data, the collect scripts require an `API_KEY` in a local `.env` file at this (link){https://www.eia.gov/opendata/browser/electricity/retail-sales}. Access to the API is fre and available on the website. Make sure you do not commit that file or the key.
 
+mileage-sample.csv an dtrims-sample.csv were both downloaded from this (website){https://carapi.app/features/vehicle-csv-download/}
 ## Data Schema
+The unit of observation is one vehicle record. The analysis dataset is
+`data/car_pricing_final.csv`. `mileage` is the outcome; the current model uses
+`doors`, `body type`, `engine liters`, `cylinders`, `turbo`, and `transmission`
+as predictors.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `Model Year` | Integer | Vehicle model year |
+| `Make Name` | Text | Vehicle manufacturer |
+| `Model Name` | Text | Vehicle model |
+| `Submodel Name` | Text | Vehicle submodel |
+| `type` | Category | Vehicle fuel classification (`gas` or `hybrid`) |
+| `mileage` | Numeric (MPG) | EPA combined miles per gallon |
+| `doors` | Integer | Number of doors |
+| `body type` | Category | Body type extracted from the trim description |
+| `engine liters` | Numeric (liters) | Engine displacement |
+| `cylinders` | Integer | Number of engine cylinders |
+| `turbo` | Boolean | Whether the trim description identifies a turbo engine |
+| `transmission` | Category | Transmission type or code extracted from the trim description |
+
+## Setup and Run Instructions
+Ensure that `uv`is installed, then run this from the repository root to install the locked project dependencies:
+
+```bash
+uv sync
+```
+To rebuild the analysis dataset run this code below:
+
+```bash
+python src/pipeline.py
+```
+This reads the sourcedata csv files and cleans up the data, creating final clean dataset for analysis. 
+
+To run the ML analysis
+```bash
+python src/ml-efficiency.py
+```
+this script train ans evaluates gas and hybrid models and prints the model with tha best settings and accuracy
 
 ## Project Development 
 
