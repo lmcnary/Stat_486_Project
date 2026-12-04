@@ -61,7 +61,7 @@ search.fit(X_train_gas, y_train_gas)
 best_model = search.best_estimator_
 y_pred = best_model.predict(X_test_gas)
 
-print("Gas")
+print("Gas Vehicles")
 print("Best settings:", search.best_params_)
 print("Training R2:", search.score(X_train_gas, y_train_gas))
 print("Test R2:", best_model.score(X_test_gas, y_test_gas))
@@ -92,7 +92,7 @@ search.fit(X_train_hybrid, y_train_hybrid)
 best_model = search.best_estimator_
 y_pred = best_model.predict(X_test_hybrid)
 
-print("Hybrids")
+print("Hybrid Vehicles")
 print("Best settings:", search.best_params_)
 print("Training R2:", search.score(X_train_hybrid, y_train_hybrid))
 print("Test R2:", best_model.score(X_test_hybrid, y_test_hybrid))
