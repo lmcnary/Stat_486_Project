@@ -29,17 +29,18 @@ numeric_features = ["doors", "engine liters", "cylinders",]
 categorical_features = ["body type", "transmission", "turbo"]
 
 categorical_pre = Pipeline([
-    ("encoder", OneHotEncoder(handle_unknown="ignore"),
-     "missing", SimpleImputer(strategy="most_frequent"))
+    ("missing", SimpleImputer(strategy="most_frequent")),
+    ("encoder", OneHotEncoder(handle_unknown="ignore")),
 ])
 
 numeric_pre = Pipeline([
-    ("scaler", StandardScaler(),
-     "missing", SimpleImputer(strategy="mean"))
+    ("missing", SimpleImputer(strategy="mean")),
+    ("scaler", StandardScaler()),
 ])
+
 preprocessor = ColumnTransformer([
     ("numeric", numeric_pre, numeric_features),
-    ("categorical", categorical_pre, categorical_features)
+    ("categorical", categorical_pre, categorical_features),
 ])
 
 # gas pipeline

@@ -45,9 +45,9 @@ def clean_gas_prices():
     gas["stateid"] = gas["duoarea"].map(GAS_STATE_MAPPING)
 
     gas = gas.explode("stateid")
-
+    gas = gas.drop("period", axis=1)
     gas = gas.groupby(
-        ["period", "stateid", "units"],
+        ["stateid", "units"],
         as_index=False
     )["value"].mean()
 
