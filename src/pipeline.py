@@ -1,4 +1,6 @@
 
+import re
+
 import pandas as pd
 import numpy as np
 from clean import clean_gas_prices, clean_kwh_prices, clean_cars
@@ -110,11 +112,21 @@ car_pricing["10yr_energy_cost"] = (
 trim = car_pricing["Trim Description"].fillna("")
 car_pricing["doors"] = trim.str.extract(r"(\d+)\s*dr", expand=False)
 car_pricing["body type"] = trim.str.extract(r"\d+\s*dr\s+(.+?)\s*\(", expand=False)
-car_pricing["body type"] = car_pricing["body type"].str.split("w/").str[0]
+car_pricing["drive type"] = trim.str.extract(
+    r"(?i)\b(DRW|SRW|AWD|4WD|4X4|4X2|2WD|FWD|RWD)\b",
+    expand=False,
+).str.upper()
+car_pricing["body type"] = (
+    car_pricing["body type"]
+    .str.replace(r"\s+(?:\d+(?:\.\d+)?\s*ft\.?\s*)?(?:SB|LB|EB|CB)\b", "", regex=True, case=False)
+    .str.replace(r"\b(?:DRW|SRW|AWD|4WD|4X4|4X2|2WD|FWD|RWD)\b", "", regex=True, case=False)
+    .str.split("w/").str[0]
+    .str.strip()
+)
 car_pricing["engine liters"] = trim.str.extract(r"(\d+?\.\d*)L", expand=False)
 car_pricing["cylinders"] = (trim.str.extract(r"(\d+)cyl", expand=False))
 car_pricing["turbo"] = (trim.str.contains(r"turbo", case=False, na=False))
-car_pricing["transmission"] = trim.str.extract(r"(\d+\s*[AM]+|CVT|DCT|DSG|AT|MT|Automatic|Manual|DD)", expand=False)
+car_pricing["transmission"] = trim.str.extract(r"\b(\d{1,2}\s*(?:AM|A|M)|CVT|EVT|1?DD)\s*\)$",flags=re.IGNORECASE,expand=False).str.upper()
 
 car_pricing.drop(columns=["Trim Description", "Trim MSRP", "Trim Id", "5yr_miles", "10yr_miles", 
                           "Trim Name", "Mileage Epa Combined Mpg Electric", "Mileage Epa Kwh 100 Mi Electric", 
