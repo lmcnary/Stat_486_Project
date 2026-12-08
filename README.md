@@ -68,6 +68,16 @@ uv run python src/ml-efficiency.py
 ```
 this script trains and evaluates gas and hybrid models and prints the model with tha best settings and accuracy.
 
+## Streamlit App
+
+Start the project app from the repository root:
+
+```bash
+uv run streamlit run app.py
+```
+
+Use the top menu to read the project overview, see setup and run instructions, or explore mileage interactively. The interactive page uses the existing `data/car_pricing_final.csv` dataset.
+
 ## Project Development 
 
 | Date | Checkpoint | README entry |
