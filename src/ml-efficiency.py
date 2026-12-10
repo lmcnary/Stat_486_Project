@@ -68,8 +68,8 @@ y_pred = gas_best_model.predict(X_test_gas)
 
 print("Gas Vehicles")
 print("Best settings:", search.best_params_)
-print("Training score:", search.score(X_train_gas, y_train_gas))
-print("Test score:", gas_best_model.score(X_test_gas, y_test_gas))
+print("Training R^2:", search.score(X_train_gas, y_train_gas))
+print("Test R^2:", gas_best_model.score(X_test_gas, y_test_gas))
 print("Test MAE:", mean_absolute_error(y_test_gas, y_pred))
 print()
 
@@ -99,8 +99,8 @@ y_pred = hybrid_best_model.predict(X_test_hybrid)
 
 print("Hybrid Vehicles")
 print("Best settings:", search.best_params_)
-print("Training score:", search.score(X_train_hybrid, y_train_hybrid))
-print("Test score:", hybrid_best_model.score(X_test_hybrid, y_test_hybrid))
+print("Training R^2:", search.score(X_train_hybrid, y_train_hybrid))
+print("Test R^2:", hybrid_best_model.score(X_test_hybrid, y_test_hybrid))
 print("Test MAE:", mean_absolute_error(y_test_hybrid, y_pred))
 
 
